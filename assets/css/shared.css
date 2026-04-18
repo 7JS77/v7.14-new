@@ -1,0 +1,22 @@
+/*
+ * Aurexon GmbH v7.14 — Shared Design Tokens
+ * Reference: Home.md & DESIGN.md "Sovereign Ledger" system
+ */
+:root {
+  --gold:         #e9c176;
+  --gold-dim:     #c5a059;
+  --gold-bright:  #f0d080;
+  --surface:      #131314;
+  --surface-low:  #1c1b1c;
+  --surface-deep: #0e0e0f;
+  --on-surface:   #e5e2e3;
+  --on-variant:   #d1c5b4;
+  --outline:      #9a8f80;
+  --ease-luxury:  cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

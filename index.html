@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aurexon GmbH | Commodity Trading &amp; Intermediation · Vienna</title>
+<meta name="description" content="Aurexon GmbH conducts proprietary physical commodity trading and strategic intermediation — headquartered in Vienna, Austria. Metals, energy, agricultural products."/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Manrope:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "primary":                    "#e9c176",
+          "on-primary":                 "#412d00",
+          "primary-container":          "#c5a059",
+          "on-primary-container":       "#4e3700",
+          "secondary":                  "#c6c6cf",
+          "on-secondary":               "#2f3037",
+          "secondary-container":        "#45464e",
+          "on-secondary-container":     "#b4b4bd",
+          "tertiary":                   "#e3c289",
+          "on-tertiary":                "#412d02",
+          "tertiary-container":         "#c0a16b",
+          "tertiary-fixed-dim":         "#e3c289",
+          "on-surface-variant":         "#d1c5b4",
+          "surface-dim":                "#131314",
+          "surface-bright":             "#39393a",
+          "surface-container-lowest":   "#0e0e0f",
+          "surface-container-low":      "#1c1b1c",
+          "surface-container":          "#201f20",
+          "surface-container-high":     "#2a2a2b",
+          "surface-container-highest":  "#353436",
+          "surface-variant":            "#353436",
+          "surface":                    "#131314",
+          "on-surface":                 "#e5e2e3",
+          "background":                 "#131314",
+          "on-background":              "#e5e2e3",
+          "outline":                    "#9a8f80",
+          "outline-variant":            "#4e4639",
+          "error":                      "#ffb4ab",
+          "inverse-surface":            "#e5e2e3",
+          "inverse-on-surface":         "#313031",
+          "inverse-primary":            "#775a19",
+          "surface-tint":               "#e9c176",
+          "on-primary-fixed":           "#261900",
+          "on-primary-fixed-variant":   "#5d4201",
+        },
+        borderRadius: {
+          DEFAULT: "0.125rem",
+          sm:      "0.125rem",
+          md:      "0.125rem",
+          lg:      "0.25rem",
+          xl:      "0.25rem",
+          full:    "0.5rem",
+        },
+        fontFamily: {
+          headline: ["Noto Serif", "Georgia", "serif"],
+          body:     ["Manrope", "system-ui", "sans-serif"],
+          label:    ["Space Grotesk", "monospace"],
+        },
+        transitionTimingFunction: {
+          luxury: "cubic-bezier(0.16, 1, 0.3, 1)",
+        },
+      },
+    },
+  };
+</script>
+
+<style>
+  /* ── Global Base ──────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: #131314;
+    color: #e5e2e3;
+    font-family: 'Manrope', sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  .font-headline { font-family: 'Noto Serif', Georgia, serif; }
+  .font-body     { font-family: 'Manrope', sans-serif; }
+  .font-label    { font-family: 'Space Grotesk', monospace; }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    font-size: 1.25rem;
+    line-height: 1;
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  /* ── Gold gradient text ───────────────────────────── */
+  .gold-text {
+    background: linear-gradient(135deg, #f0d080 0%, #e9c176 45%, #c5a059 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Gold CTA button ──────────────────────────────── */
+  .btn-primary {
+    background: linear-gradient(135deg, #c5a059 0%, #e9c176 55%, #c8a050 100%);
+    color: #261900;
+    font-family: 'Space Grotesk', monospace;
+    font-weight: 700;
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: filter 0.4s cubic-bezier(0.16,1,0.3,1), transform 0.3s cubic-bezier(0.16,1,0.3,1);
+    border: none;
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.14) 0%, transparent 55%);
+    pointer-events: none;
+  }
+  .btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  .btn-primary:active { transform: translateY(0); }
+
+  /* Ghost button */
+  .btn-ghost {
+    background: transparent;
+    border: 1px solid transparent;
+    background:
+      linear-gradient(#131314, #131314) padding-box,
+      linear-gradient(135deg, rgba(233,193,118,0.5) 0%, rgba(233,193,118,0.08) 100%) border-box;
+    color: #e9c176;
+    font-family: 'Space Grotesk', monospace;
+    font-weight: 600;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.35s cubic-bezier(0.16,1,0.3,1), filter 0.3s;
+  }
+  .btn-ghost:hover {
+    background:
+      linear-gradient(rgba(233,193,118,0.06), rgba(233,193,118,0.06)) padding-box,
+      linear-gradient(135deg, rgba(233,193,118,0.7) 0%, rgba(233,193,118,0.15) 100%) border-box;
+  }
+
+  /* ── Hero video ───────────────────────────────────── */
+  .hero-video {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transform: scale(1.04);
+    filter: brightness(0.55) saturate(0.75);
+  }
+
+  /* Vignette overlays (no straight lines anywhere) */
+  .vignette-bottom {
+    background: linear-gradient(to top,
+      #131314 0%,
+      rgba(19,19,20,0.78) 22%,
+      rgba(19,19,20,0.3) 48%,
+      transparent 100%
+    );
+  }
+  .vignette-top {
+    background: linear-gradient(to bottom,
+      rgba(10,10,11,0.65) 0%,
+      rgba(19,19,20,0.2) 28%,
+      transparent 100%
+    );
+  }
+  .vignette-edges {
+    background: radial-gradient(ellipse at center,
+      transparent 35%,
+      rgba(0,0,0,0.52) 100%
+    );
+  }
+
+  /* ── Video fallback (static image) ───────────────── */
+  .hero-fallback {
+    background-image: url("https://images.unsplash.com/photo-1504893524553-b855bce32c67?w=1920&q=80&auto=format&fit=crop");
+    background-size: cover;
+    background-position: center 40%;
+    filter: brightness(0.55) saturate(0.75);
+  }
+
+  /* ── Trade ticker ─────────────────────────────────── */
+  @keyframes ticker-run {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .ticker-track {
+    animation: ticker-run 38s linear infinite;
+    will-change: transform;
+  }
+  .ticker-track:hover { animation-play-state: paused; }
+
+  /* ── Scroll reveal ────────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(32px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0;
+    animation: fadeUp 1s cubic-bezier(0.16,1,0.3,1) forwards;
+  }
+  .d1 { animation-delay: 0.05s; }
+  .d2 { animation-delay: 0.15s; }
+  .d3 { animation-delay: 0.25s; }
+  .d4 { animation-delay: 0.38s; }
+  .d5 { animation-delay: 0.50s; }
+
+  /* ── Navigation ───────────────────────────────────── */
+  .nav-bar {
+    background: rgba(13,13,14,0.72);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 1px 0 rgba(255,255,255,0.05), 0 4px 32px rgba(0,0,0,0.55);
+  }
+  .nav-link {
+    font-family: 'Space Grotesk', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #9a8f80;
+    transition: color 0.3s cubic-bezier(0.16,1,0.3,1);
+    text-decoration: none;
+  }
+  .nav-link:hover, .nav-link.active { color: #e9c176; }
+  .nav-link.active {
+    position: relative;
+  }
+  .nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0; right: 0;
+    height: 1px;
+    background: #e9c176;
+  }
+
+  /* ── Side bar ─────────────────────────────────────── */
+  .side-bar {
+    background: linear-gradient(to right, #0a0a0b, #0e0e0f);
+    border-right: 1px solid rgba(255,255,255,0.04);
+  }
+  .side-icon {
+    width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    color: #4e4639;
+    border-radius: 2px;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.3s cubic-bezier(0.16,1,0.3,1), background 0.3s;
+  }
+  .side-icon:hover { color: #e9c176; background: rgba(233,193,118,0.06); }
+  .side-icon:hover .side-tip {
+    opacity: 1; transform: translateY(-50%) translateX(0);
+  }
+  .side-tip {
+    position: absolute;
+    left: calc(100% + 12px);
+    top: 50%;
+    transform: translateY(-50%) translateX(-6px);
+    opacity: 0;
+    background: #353436;
+    color: #e5e2e3;
+    font-family: 'Space Grotesk', monospace;
+    font-size: 8.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    white-space: nowrap;
+    pointer-events: none;
+    transition: opacity 0.25s, transform 0.25s cubic-bezier(0.16,1,0.3,1);
+  }
+
+  /* ── Services cards ───────────────────────────────── */
+  .service-card {
+    background: #1c1b1c;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s cubic-bezier(0.16,1,0.3,1);
+  }
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, #e9c176, #c5a059);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s cubic-bezier(0.16,1,0.3,1);
+  }
+  .service-card:hover { background: #232223; }
+  .service-card:hover::after { transform: scaleX(1); }
+
+  /* ── Insight articles ─────────────────────────────── */
+  .insight-img {
+    filter: grayscale(0.6) brightness(0.88);
+    transform: scale(1.02);
+    transition: filter 0.6s cubic-bezier(0.16,1,0.3,1), transform 0.6s cubic-bezier(0.16,1,0.3,1);
+  }
+  .insight-article:hover .insight-img {
+    filter: grayscale(0) brightness(1);
+    transform: scale(1.07);
+  }
+  .insight-article:hover .insight-title { color: #e9c176; }
+  .insight-title {
+    transition: color 0.3s cubic-bezier(0.16,1,0.3,1);
+  }
+
+  /* ── Intermediation / feature panel ──────────────── */
+  .feature-panel {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(#1c1b1c, #161516) padding-box,
+      linear-gradient(135deg, rgba(233,193,118,0.35) 0%, rgba(233,193,118,0.04) 60%, transparent 100%) border-box;
+  }
+  .stat-divider {
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  /* ── Scrollbar ────────────────────────────────────── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: #0e0e0f; }
+  ::-webkit-scrollbar-thumb { background: #353436; border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: #c5a059; }
+
+  /* ── Glassmorphism ticker wrapper ─────────────────── */
+  .ticker-wrap {
+    background: rgba(14,14,15,0.82);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid rgba(233,193,118,0.08);
+    border-bottom: 1px solid rgba(233,193,118,0.04);
+  }
+
+  /* ── Ghost stat separator ─────────────────────────── */
+  .ghost-border-right {
+    border-right: 1px solid rgba(255,255,255,0.07);
+  }
+</style>
+</head>
+
+<body class="bg-surface text-on-surface selection:bg-primary/20">
+
+<!-- ═══════════════════════════════════════════════
+     TOP NAVIGATION
+═══════════════════════════════════════════════ -->
+<nav class="nav-bar fixed top-0 w-full z-50">
+  <div class="flex justify-between items-center px-8 md:px-16 py-5 max-w-[1920px] mx-auto">
+
+    <!-- Brand -->
+    <a href="index.html" class="font-headline text-[#e9c176] text-lg tracking-[0.22em] uppercase no-underline flex-shrink-0">
+      Aurexon GmbH
+    </a>
+
+    <!-- Desktop nav -->
+    <div class="hidden md:flex items-center gap-10">
+      <a href="index.html" class="nav-link active">Home</a>
+      <a href="#markets" class="nav-link">Markets</a>
+      <a href="#commodities" class="nav-link">Commodities</a>
+      <a href="#insights" class="nav-link">Insights</a>
+      <a href="about.html" class="nav-link">About</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </div>
+
+    <!-- CTA -->
+    <div class="flex items-center gap-6">
+      <span class="hidden md:block font-label text-[9px] tracking-[0.2em] uppercase text-outline opacity-60">EN / DE</span>
+      <button class="btn-primary px-5 py-2.5 rounded-sm text-[10px]">
+        Intermediation Support
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════
+     SIDE ICON BAR
+═══════════════════════════════════════════════ -->
+<aside class="side-bar fixed left-0 top-0 h-screen w-[60px] hidden md:flex flex-col items-center justify-center gap-7 z-40">
+  <div class="side-icon">
+    <span class="material-symbols-outlined" style="font-size:1.05rem">show_chart</span>
+    <span class="side-tip">XAU/USD</span>
+  </div>
+  <div class="side-icon">
+    <span class="material-symbols-outlined" style="font-size:1.05rem">trending_up</span>
+    <span class="side-tip">XAG/USD</span>
+  </div>
+  <div class="side-icon">
+    <span class="material-symbols-outlined" style="font-size:1.05rem">oil_barrel</span>
+    <span class="side-tip">BRENT OIL</span>
+  </div>
+  <div class="side-icon">
+    <span class="material-symbols-outlined" style="font-size:1.05rem">cyclone</span>
+    <span class="side-tip">NATURAL GAS</span>
+  </div>
+  <div class="side-icon">
+    <span class="material-symbols-outlined" style="font-size:1.05rem">precision_manufacturing</span>
+    <span class="side-tip">COPPER LME</span>
+  </div>
+  <div class="absolute bottom-8" style="writing-mode:vertical-rl;transform:rotate(180deg)">
+    <span class="font-label text-[7.5px] tracking-[0.35em] uppercase" style="color:#2a2a2b">WIEN · AT</span>
+  </div>
+</aside>
+
+<!-- ═══════════════════════════════════════════════
+     HERO — CINEMATIC VIDEO
+═══════════════════════════════════════════════ -->
+<section class="relative overflow-hidden ml-0 md:ml-[60px]"
+         style="height: 100vh; min-height: 700px;">
+
+  <!-- VIDEO (autoplay, muted, loop) -->
+  <!-- Primary: Pexels royalty-free aerial river/cargo footage -->
+  <video
+    class="hero-video"
+    autoplay muted loop playsinline
+    poster="https://images.unsplash.com/photo-1504893524553-b855bce32c67?w=1920&q=80&auto=format&fit=crop"
+  >
+    <!-- Pexels aerial river city footage — matches Vienna Danube visual exactly -->
+    <source src="https://videos.pexels.com/video-files/3571264/3571264-uhd_3840_2160_25fps.mp4" type="video/mp4"/>
+    <source src="https://videos.pexels.com/video-files/4793541/4793541-hd_1280_720_30fps.mp4" type="video/mp4"/>
+    <!-- Fallback poster if video blocked -->
+    <div class="hero-fallback absolute inset-0"></div>
+  </video>
+
+  <!-- Cinematic overlay stack -->
+  <div class="absolute inset-0 z-[1] vignette-bottom"></div>
+  <div class="absolute inset-0 z-[2] vignette-top"></div>
+  <div class="absolute inset-0 z-[3] vignette-edges"></div>
+  <div class="absolute inset-0 z-[4]" style="background:rgba(8,8,9,0.22);"></div>
+
+  <!-- HERO CONTENT — asymmetric, left-anchored -->
+  <div class="absolute inset-0 z-10 flex items-center">
+    <div class="w-full px-8 md:px-20 xl:px-28 max-w-[1360px] mx-auto">
+
+      <!-- Overline label -->
+      <div class="reveal d1 mb-6">
+        <span class="font-label text-[9.5px] tracking-[0.52em] uppercase text-[#e9c176]">
+          Proprietary Physical Trading · Vienna, Austria
+        </span>
+      </div>
+
+      <!-- Main headline — asymmetric stagger -->
+      <div class="max-w-3xl xl:max-w-4xl">
+        <h1 class="font-headline font-light text-on-surface leading-[1.05]"
+            style="font-size: clamp(3rem, 7.5vw, 6.8rem);">
+          <span class="reveal d2 block gold-text">The Architecture</span>
+          <span class="reveal d3 block text-on-surface">of Global Trade.</span>
+        </h1>
+      </div>
+
+      <!-- Sub-copy -->
+      <p class="reveal d4 font-body text-on-surface-variant leading-loose mt-7 mb-12 max-w-xl"
+         style="font-size: clamp(0.875rem, 1.5vw, 1.08rem);">
+        Aurexon GmbH conducts physical commodity trading on its own account
+        and provides structured intermediation services — operating from Vienna
+        across energy, metals, and agricultural sectors worldwide.
+      </p>
+
+      <!-- CTAs -->
+      <div class="reveal d5 flex flex-col sm:flex-row gap-4">
+        <button class="btn-primary px-9 py-4 rounded-sm">
+          Explore Commodities
+        </button>
+        <button class="btn-ghost px-9 py-4 rounded-sm">
+          Market Overview
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bottom: scroll indicator -->
+  <div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 opacity-40">
+    <div class="w-px h-10" style="background: linear-gradient(to bottom, transparent, #e9c176, transparent);
+                                   animation: pulse 2s ease-in-out infinite;"></div>
+    <span class="font-label text-[8px] tracking-[0.3em] uppercase text-[#e9c176]">Scroll</span>
+  </div>
+
+  <!-- LIVE TRADE TICKER — glued to bottom of hero -->
+  <div class="ticker-wrap absolute bottom-0 left-0 right-0 z-10 py-3 overflow-hidden">
+    <div class="flex items-center overflow-hidden">
+
+      <!-- "LIVE" badge -->
+      <div class="flex-shrink-0 flex items-center gap-2 px-5 pr-6"
+           style="border-right: 1px solid rgba(233,193,118,0.12);">
+        <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#e9c176]"
+              style="animation: pulse 1.8s ease-in-out infinite;
+                     box-shadow: 0 0 6px rgba(233,193,118,0.6);"></span>
+        <span class="font-label text-[8.5px] tracking-[0.3em] uppercase text-[#e9c176]">Live</span>
+      </div>
+
+      <!-- Scrolling ticker -->
+      <div class="flex-1 overflow-hidden ml-4">
+        <div class="ticker-track flex items-center gap-0 whitespace-nowrap">
+          <!-- Set 1 -->
+          <div class="flex items-center gap-10 pr-10">
+            <div class="flex items-center gap-2.5">
+              <span class="font-label text-[9px] tracking-[0.18em] uppercase" style="color:#9a8f80">XAU/USD</span>
+              <span class="font-label text-sm font-medium text-on-surface">2,384.50</span>
+              <span class="font-label text-[10px]" style="color:#4ade80">+1.24%</span>
+            </div>
+            <div class="w-px h-3" style="background:rgba(255,255,255,0.08)"></div>
+            <div class="flex items-center gap-2.5">
+              <span class="font-label text-[9px] tracking-[0.18em] uppercase" style="color:#9a8f80">XAG/USD</span>
+              <span class="font-label text-sm font-medium text-on-surface">28.42</span>
+              <span class="font-label text-[10px]" style="color:#4ade80">+0.85%</span>
+            </div>
+            <div class="w-px h-3" style="background:rgba(255,255,255,0.08)"></div>
+            <div class="flex items-center gap-2.5">
+              <span class="font-label text-[9px] tracking-[0.18em] uppercase" style="color:#9a8f80">BRENT/OIL</span>
+              <span class="font-label text-sm font-medium text-on-surface">84.12</span>
+              <span class="font-label text-[10px]" style="color:#f87171">-0.45%</span>
+            </div>
+            <div class="w-px h-3" style="background:rgba(255,255,255,0.08)"></div>
+            <div class="flex items-center gap-2.5">
+              <span class="font-label text-[9px] tracking-[0.18em] uppercase" style="color:#9a8f80">HG1:COM</span>
+              <span class="font-label text-sm font-medium text-on-surface">4.4530</span>
+              <span class="font-label text-[10px]" style="color:#f87171">-0.12%</span>
+            </div>
+            <div class="w-px h-3" style="background:rgba(255,255,255,0.08)"></div>
+            <div class="flex items-center gap-2.5">
+              <span class="font-label text-[9px] tracking-[0.18em] uppercase" style="color:#9a8f80">NG1:COM</span>
+              <span class="font-label text-sm font-medium text-on-surface">2.145</span>
+              <span class="font-label text-[10px]" style="color:#4ade80">+2.41%</span>
+            </div>
+            <div class="w-px h-3" style="background:rgba(255,255,255,0.08)"></div>
+            <div class="flex items-center gap-2.5">
+              <span class="font-label text-[9px] tracking-[0.18em] uppercase" style="color:#9a8f80">WHEAT/CBOT</span>
+              <span class="font-label text-sm font-medium text-on-surface">612.25</span>
+              <span class="font-label text-[10px]" style="color:#4ade80">+1.50%</span>
+            </div>
+            <div class="w-px h-3" style="background:rgba(255,255,255,0.08)"></div>
+            <div class="flex items-center gap-2.5">
+              <span class="font-label text-[9px] tracking-[0.18em] uppercase" style="color:#9a8f80">PLATINUM</span>
+              <span class="font-label text-sm font-medium text-on-surface">965.00</span>
+              <span class="font-label text-[10px]" style="color:#f87171">-0.30%</span>
+            </div>
+            <div class="w-px h-3" style="background:rgba(255,255,255,0.08)"></div>
+            <div class="flex items-center gap-2.5">
+              <span class="font-label text-[9px] tracking-[0.18em] uppercase" style="color:#9a8f80">CORN/CBOT</span>
+              <span class="font-label text-sm font-medium text-on-surface">488.75</span>
+              <span class="font-label text-[10px]" style="color:#4ade80">+0.60%</span>
+            </div>
+          </div>
+          <!-- Set 2 (duplicate for seamless loop) -->
+          <div class="flex items-center gap-10 pr-10">
+            <div class="flex items-center gap-2.5">
+              <span class="font-label text-[9px] tracking-[0.18em] uppercase" style="color:#9a8f80">XAU/USD</span>
+              <span class="font-label text-sm font-medium text-on-surface">2,384.50</span>
+              <span class="font-label text-[10px]" style="color:#4ade80">+1.24%</span>
+            </div>
+            <div class="w-px h-3" style="background:rgba(255,255,255,0.08)"></div>
+            <div class="flex items-center gap-2.5">
+              <span class="font-label text-[9px] tracking-[0.18em] uppercase" style="color:#9a8f80">XAG/USD</span>
+              <span class="font-label text-sm font-medium text-on-surface">28.42</span>
+              <span class="font-label text-[10px]" style="color:#4ade80">+0.85%</span>
+            </div>
+            <div class="w-px h-3" style="background:rgba(255,255,255,0.08)"></div>
+            <div class="flex items-center gap-2.5">
+              <span class="font-label text-[9px] tracking-[0.18em] uppercase" style="color:#9a8f80">BRENT/OIL</span>
+              <span class="font-label text-sm font-medium text-on-surface">84.12</span>
+              <span class="font-label text-[10px]" style="color:#f87171">-0.45%</span>
+            </div>
+            <div class="w-px h-3" style="background:rgba(255,255,255,0.08)"></div>
+            <div class="flex items-center gap-2.5">
+              <span class="font-label text-[9px] tracking-[0.18em] uppercase" style="color:#9a8f80">HG1:COM</span>
+              <span class="font-label text-sm font-medium text-on-surface">4.4530</span>
+              <span class="font-label text-[10px]" style="color:#f87171">-0.12%</span>
+            </div>
+            <div class="w-px h-3" style="background:rgba(255,255,255,0.08)"></div>
+            <div class="flex items-center gap-2.5">
+              <span class="font-label text-[9px] tracking-[0.18em] uppercase" style="color:#9a8f80">NG1:COM</span>
+              <span class="font-label text-sm font-medium text-on-surface">2.145</span>
+              <span class="font-label text-[10px]" style="color:#4ade80">+2.41%</span>
+            </div>
+            <div class="w-px h-3" style="background:rgba(255,255,255,0.08)"></div>
+            <div class="flex items-center gap-2.5">
+              <span class="font-label text-[9px] tracking-[0.18em] uppercase" style="color:#9a8f80">WHEAT/CBOT</span>
+              <span class="font-label text-sm font-medium text-on-surface">612.25</span>
+              <span class="font-label text-[10px]" style="color:#4ade80">+1.50%</span>
+            </div>
+            <div class="w-px h-3" style="background:rgba(255,255,255,0.08)"></div>
+            <div class="flex items-center gap-2.5">
+              <span class="font-label text-[9px] tracking-[0.18em] uppercase" style="color:#9a8f80">PLATINUM</span>
+              <span class="font-label text-sm font-medium text-on-surface">965.00</span>
+              <span class="font-label text-[10px]" style="color:#f87171">-0.30%</span>
+            </div>
+            <div class="w-px h-3" style="background:rgba(255,255,255,0.08)"></div>
+            <div class="flex items-center gap-2.5">
+              <span class="font-label text-[9px] tracking-[0.18em] uppercase" style="color:#9a8f80">CORN/CBOT</span>
+              <span class="font-label text-sm font-medium text-on-surface">488.75</span>
+              <span class="font-label text-[10px]" style="color:#4ade80">+0.60%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Disclaimer -->
+      <div class="flex-shrink-0 pl-5 pr-4" style="border-left: 1px solid rgba(233,193,118,0.1);">
+        <span class="font-label text-[7.5px] tracking-[0.15em] uppercase text-outline opacity-55 hidden sm:block">
+          Informational only
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 1: MARKET INTELLIGENCE CARDS
+═══════════════════════════════════════════════ -->
+<section id="markets" class="ml-0 md:ml-[60px] bg-surface px-8 md:px-20 xl:px-28 py-28 md:py-36">
+
+  <!-- Ambient glow -->
+  <div class="pointer-events-none absolute"
+       style="width:600px;height:400px;left:0;top:0;
+              background:radial-gradient(ellipse,rgba(233,193,118,0.022) 0%,transparent 70%);
+              transform:translateY(4rem);"></div>
+
+  <div class="max-w-[1360px] mx-auto">
+
+    <!-- Header -->
+    <div class="mb-16 md:mb-20 flex flex-col md:flex-row md:justify-between md:items-end gap-6">
+      <div>
+        <span class="font-label text-[9px] tracking-[0.4em] uppercase text-[#e9c176] opacity-75 block mb-4">
+          OUR OPERATIONS
+        </span>
+        <h2 class="font-headline text-on-surface leading-tight"
+            style="font-size: clamp(1.8rem, 3.5vw, 2.7rem); font-weight: 400;">
+          Commodity Trading &amp;<br/>Intermediation Support
+        </h2>
+      </div>
+      <a href="#" class="font-label text-[9px] tracking-[0.28em] uppercase text-outline hover:text-[#e9c176] transition-colors duration-300 self-start md:self-end pb-1"
+         style="border-bottom: 1px solid rgba(154,143,128,0.3);">
+        Full Commodity List →
+      </a>
+    </div>
+
+    <!-- 3-column service cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+      <!-- Card 1: Market Overview -->
+      <div class="service-card rounded-sm p-9 md:p-10 flex flex-col">
+        <div class="w-10 h-10 flex items-center justify-center mb-8 flex-shrink-0"
+             style="background:rgba(233,193,118,0.08);border:1px solid rgba(233,193,118,0.18);">
+          <span class="material-symbols-outlined text-[#e9c176]" style="font-size:1.1rem">monitoring</span>
+        </div>
+        <h3 class="font-headline text-on-surface mb-4" style="font-size:1.35rem;font-weight:400;">
+          Market Overview
+        </h3>
+        <p class="font-body text-on-surface-variant leading-relaxed flex-1"
+           style="font-size:0.82rem;line-height:1.8;">
+          Real-time intelligence across energy, metals, and agricultural verticals.
+          We monitor global price movements across key exchanges to anticipate
+          market shifts with precision.
+        </p>
+        <a href="#" class="font-label text-[9px] tracking-[0.24em] uppercase text-[#e9c176] mt-8 flex items-center gap-2 hover:gap-3.5 transition-all duration-300">
+          EXPLORE DATA <span class="material-symbols-outlined" style="font-size:0.85rem">arrow_forward</span>
+        </a>
+      </div>
+
+      <!-- Card 2: Commodities -->
+      <div class="service-card rounded-sm p-9 md:p-10 flex flex-col">
+        <div class="w-10 h-10 flex items-center justify-center mb-8 flex-shrink-0"
+             style="background:rgba(233,193,118,0.08);border:1px solid rgba(233,193,118,0.18);">
+          <span class="material-symbols-outlined text-[#e9c176]" style="font-size:1.1rem">inventory_2</span>
+        </div>
+        <h3 class="font-headline text-on-surface mb-4" style="font-size:1.35rem;font-weight:400;">
+          Commodities
+        </h3>
+        <p class="font-body text-on-surface-variant leading-relaxed flex-1"
+           style="font-size:0.82rem;line-height:1.8;">
+          Direct engagement in physical energy markets, agricultural raw materials,
+          and strategic metals. Proprietary sourcing across five continents with
+          full logistics oversight.
+        </p>
+        <a href="#" class="font-label text-[9px] tracking-[0.24em] uppercase text-[#e9c176] mt-8 flex items-center gap-2 hover:gap-3.5 transition-all duration-300">
+          COMMODITY LIST <span class="material-symbols-outlined" style="font-size:0.85rem">arrow_forward</span>
+        </a>
+      </div>
+
+      <!-- Card 3: Intermediation -->
+      <div class="service-card rounded-sm p-9 md:p-10 flex flex-col">
+        <div class="w-10 h-10 flex items-center justify-center mb-8 flex-shrink-0"
+             style="background:rgba(233,193,118,0.08);border:1px solid rgba(233,193,118,0.18);">
+          <span class="material-symbols-outlined text-[#e9c176]" style="font-size:1.1rem">handshake</span>
+        </div>
+        <h3 class="font-headline text-on-surface mb-4" style="font-size:1.35rem;font-weight:400;">
+          Intermediation Support
+        </h3>
+        <p class="font-body text-on-surface-variant leading-relaxed flex-1"
+           style="font-size:0.82rem;line-height:1.8;">
+          Bespoke transaction architecture for institutional clients. We structure
+          complex international commodity trades with full NDA protection and
+          Vienna closing arrangements.
+        </p>
+        <a href="#" class="font-label text-[9px] tracking-[0.24em] uppercase text-[#e9c176] mt-8 flex items-center gap-2 hover:gap-3.5 transition-all duration-300">
+          GET SUPPORT <span class="material-symbols-outlined" style="font-size:0.85rem">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Trust stats row -->
+    <div class="mt-16 grid grid-cols-2 md:grid-cols-4"
+         style="border-top:1px solid rgba(255,255,255,0.06);border-bottom:1px solid rgba(255,255,255,0.06);">
+      <div class="ghost-border-right py-7 px-6 text-center">
+        <div class="font-headline gold-text mb-1" style="font-size:1.9rem;font-weight:300;">$4.2B+</div>
+        <div class="font-label text-[8.5px] tracking-[0.22em] uppercase text-outline">Trade Volume</div>
+      </div>
+      <div class="ghost-border-right py-7 px-6 text-center">
+        <div class="font-headline gold-text mb-1" style="font-size:1.9rem;font-weight:300;">45+</div>
+        <div class="font-label text-[8.5px] tracking-[0.22em] uppercase text-outline">Active Markets</div>
+      </div>
+      <div class="ghost-border-right py-7 px-6 text-center">
+        <div class="font-headline gold-text mb-1" style="font-size:1.9rem;font-weight:300;">120+</div>
+        <div class="font-label text-[8.5px] tracking-[0.22em] uppercase text-outline">Global Partners</div>
+      </div>
+      <div class="py-7 px-6 text-center">
+        <div class="font-headline gold-text mb-1" style="font-size:1.9rem;font-weight:300;">24/7</div>
+        <div class="font-label text-[8.5px] tracking-[0.22em] uppercase text-outline">Trading Desk</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 2: SOVEREIGN WEALTH INTERMEDIATION
+     (Asymmetric layout)
+═══════════════════════════════════════════════ -->
+<section id="commodities" class="ml-0 md:ml-[60px] px-8 md:px-20 xl:px-28 py-28 md:py-36 relative overflow-hidden"
+         style="background: #0e0e0f;">
+
+  <!-- Ambient radial -->
+  <div class="absolute inset-0 pointer-events-none"
+       style="background:radial-gradient(ellipse 70% 50% at 80% 50%, rgba(233,193,118,0.02) 0%, transparent 65%);"></div>
+
+  <div class="max-w-[1360px] mx-auto relative z-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 xl:gap-20 items-center">
+
+      <!-- LEFT: Copy -->
+      <div class="lg:col-span-6">
+        <span class="font-label text-[9px] tracking-[0.4em] uppercase text-[#e9c176] opacity-70 block mb-5">
+          SOVEREIGN WEALTH INTERMEDIATION
+        </span>
+        <h2 class="font-headline text-on-surface leading-tight mb-8"
+            style="font-size: clamp(1.9rem, 3.8vw, 3rem); font-weight: 400;">
+          Structured Transactions.<br/>
+          <span class="gold-text">Vienna Precision.</span>
+        </h2>
+        <p class="font-body text-on-surface-variant leading-loose mb-10"
+           style="font-size:0.88rem;">
+          Our intermediation practice operates at the convergence of physical commodity
+          markets and institutional counterparty networks. Every transaction is architected
+          around NDA protocols, verified principals, and a structured closing process
+          conducted from our Vienna headquarters.
+        </p>
+
+        <!-- Feature list (no dividers — spacing only) -->
+        <div class="flex flex-col gap-5 mb-12">
+          <div class="flex items-start gap-4">
+            <div class="flex-shrink-0 w-7 h-7 flex items-center justify-center mt-0.5"
+                 style="background:rgba(233,193,118,0.08);">
+              <span class="material-symbols-outlined text-[#e9c176]" style="font-size:0.9rem">verified</span>
+            </div>
+            <div>
+              <div class="font-label text-[10px] tracking-[0.18em] uppercase text-on-surface mb-1">
+                Verified Counterparties
+              </div>
+              <p class="font-body text-on-surface-variant text-xs leading-relaxed">
+                KYC/AML screening and capacity verification before any introduction is made.
+              </p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="flex-shrink-0 w-7 h-7 flex items-center justify-center mt-0.5"
+                 style="background:rgba(233,193,118,0.08);">
+              <span class="material-symbols-outlined text-[#e9c176]" style="font-size:0.9rem">description</span>
+            </div>
+            <div>
+              <div class="font-label text-[10px] tracking-[0.18em] uppercase text-on-surface mb-1">
+                Full Legal Architecture
+              </div>
+              <p class="font-body text-on-surface-variant text-xs leading-relaxed">
+                NCNDA, IMFPA, and commission protection agreements under Austrian law.
+              </p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="flex-shrink-0 w-7 h-7 flex items-center justify-center mt-0.5"
+                 style="background:rgba(233,193,118,0.08);">
+              <span class="material-symbols-outlined text-[#e9c176]" style="font-size:0.9rem">location_city</span>
+            </div>
+            <div>
+              <div class="font-label text-[10px] tracking-[0.18em] uppercase text-on-surface mb-1">
+                Vienna Closing Meeting
+              </div>
+              <p class="font-body text-on-surface-variant text-xs leading-relaxed">
+                Personal closing at a premium venue in Vienna's 1st district, with notary on request.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-primary px-8 py-4 rounded-sm">
+          Submit Confidential Inquiry
+        </button>
+      </div>
+
+      <!-- RIGHT: floating card -->
+      <div class="lg:col-span-6 flex justify-center lg:justify-end">
+        <div class="feature-panel rounded-sm p-8 w-full max-w-[440px]"
+             style="box-shadow: 0 32px 64px rgba(0,0,0,0.6), 0 0 80px rgba(233,193,118,0.025);">
+
+          <!-- Card header -->
+          <div class="flex items-center justify-between mb-7 pb-5"
+               style="border-bottom:1px solid rgba(255,255,255,0.06);">
+            <div>
+              <div class="font-label text-[9px] tracking-[0.28em] uppercase text-[#e9c176] opacity-70 mb-1">
+                Aurexon GmbH
+              </div>
+              <div class="font-headline text-on-surface text-base font-normal">Intermediation Terms</div>
+            </div>
+            <div class="w-9 h-9 flex items-center justify-center"
+                 style="border:1px solid rgba(233,193,118,0.4);">
+              <span class="font-headline text-[#e9c176] text-sm font-semibold">A</span>
+            </div>
+          </div>
+
+          <!-- Process steps -->
+          <div class="flex flex-col gap-0">
+            <div class="flex items-start gap-4 py-4" style="border-bottom:1px solid rgba(255,255,255,0.05);">
+              <div class="flex-shrink-0 font-label text-[#e9c176] text-xs font-bold w-6 mt-0.5" style="opacity:0.5;">01</div>
+              <div>
+                <div class="font-label text-[9.5px] tracking-[0.16em] uppercase text-on-surface mb-0.5">Confidential Intake</div>
+                <p class="font-body text-xs text-on-surface-variant">Submission under signed NDA, Austrian law</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4 py-4" style="border-bottom:1px solid rgba(255,255,255,0.05);">
+              <div class="flex-shrink-0 font-label text-[#e9c176] text-xs font-bold w-6 mt-0.5" style="opacity:0.5;">02</div>
+              <div>
+                <div class="font-label text-[9.5px] tracking-[0.16em] uppercase text-on-surface mb-0.5">Verification</div>
+                <p class="font-body text-xs text-on-surface-variant">KYC/AML compliance, capacity documentation</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4 py-4" style="border-bottom:1px solid rgba(255,255,255,0.05);">
+              <div class="flex-shrink-0 font-label text-[#e9c176] text-xs font-bold w-6 mt-0.5" style="opacity:0.5;">03</div>
+              <div>
+                <div class="font-label text-[9.5px] tracking-[0.16em] uppercase text-on-surface mb-0.5">Introduction</div>
+                <p class="font-body text-xs text-on-surface-variant">Confidential counterparty matching</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4 py-4">
+              <div class="flex-shrink-0 font-label text-[#e9c176] text-xs font-bold w-6 mt-0.5" style="opacity:0.5;">04</div>
+              <div>
+                <div class="font-label text-[9.5px] tracking-[0.16em] uppercase text-on-surface mb-0.5">Vienna Closing</div>
+                <p class="font-body text-xs text-on-surface-variant">Personal meeting — notary, counsel, interpreter</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- CTA inside card -->
+          <div class="mt-6 pt-5" style="border-top:1px solid rgba(255,255,255,0.06);">
+            <button class="btn-primary w-full py-4 rounded-sm">
+              Request Intermediation Support
+            </button>
+            <p class="text-center mt-3 font-label text-[7.5px] tracking-[0.18em] uppercase text-outline opacity-40">
+              Ancillary service · No regulated financial service
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 3: MARKET INSIGHTS
+═══════════════════════════════════════════════ -->
+<section id="insights" class="ml-0 md:ml-[60px] bg-surface px-8 md:px-20 xl:px-28 py-28 md:py-36">
+  <div class="max-w-[1360px] mx-auto">
+
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-6 mb-16">
+      <div>
+        <span class="font-label text-[9px] tracking-[0.4em] uppercase text-[#e9c176] opacity-75 block mb-4">
+          BRIEFINGS
+        </span>
+        <h2 class="font-headline text-on-surface leading-tight"
+            style="font-size: clamp(1.8rem, 3.5vw, 2.7rem); font-weight: 400;">
+          Market Insights
+        </h2>
+      </div>
+      <a href="#" class="font-label text-[9px] tracking-[0.28em] uppercase text-outline hover:text-[#e9c176] transition-colors duration-300 self-start sm:self-end pb-1"
+         style="border-bottom:1px solid rgba(154,143,128,0.28);">
+        VIEW ALL ANALYSIS →
+      </a>
+    </div>
+
+    <!-- 3-column insight cards -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+      <!-- Insight 1 -->
+      <article class="insight-article group cursor-pointer">
+        <div class="overflow-hidden rounded-sm mb-6" style="aspect-ratio:4/5;">
+          <img class="insight-img w-full h-full object-cover"
+               src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2f1SFfxxcYR1HI3uYJ1cCnBEzzuLY3U5SJrRJUiKnqhKMVCm74a6buwQs5XzS4WTDGkNZKUrSOSe_K-v6ueH0PwOC7uteZ2f6Q9W1QqPEZyEGIX_4_MdLI_Lxz576yT56mo5CuWzjUSs7_Z7icIMOGkToR5QDZXSkwph4_oBEb42GL6UZ30CpznS1ueiUEti8w82zwC6Jhwm24tSNnscHxaAER4XswARD20aKVGvYtbNv8ynpHZF4np-4FGGtrdwYt2vjHVp0Qjab"
+               alt="Eurasian Supply Corridors"/>
+        </div>
+        <div>
+          <span class="font-label text-[9px] tracking-[0.24em] uppercase text-[#e9c176] block mb-3">
+            LOGISTICS · 5 MIN READ
+          </span>
+          <h3 class="insight-title font-headline text-on-surface leading-snug"
+              style="font-size:1.3rem;font-weight:400;">
+            The Reconfiguration of Eurasian Supply Corridors
+          </h3>
+        </div>
+      </article>
+
+      <!-- Insight 2 -->
+      <article class="insight-article group cursor-pointer">
+        <div class="overflow-hidden rounded-sm mb-6" style="aspect-ratio:4/5;">
+          <img class="insight-img w-full h-full object-cover"
+               src="https://lh3.googleusercontent.com/aida-public/AB6AXuANTPrNOmNqL___M-qLceGNNuCbM0FfzCIRL5PeP_gMPc0ZnHLBfIogfMYCF0EM1zIVFDKSL1fROuuhxT3Vo1sxbZOqjReBYgc7yEWSgoLKRJyn7GKNTN0QeQOXRTSYbd_w7nmzB-OECycaW9RTsWRx740TAIUH4KsuMUiVoZjIRNEW_bewjmgmbu5D5-1fsvv-5AHwtKMGVGf9p1eeV2_U5cC8W2msmpwOyeDy7qxfgXi6hr11O0BtzuM2X9K7iJav5G3YMVYi31Cr"
+               alt="Regenerative Agriculture"/>
+        </div>
+        <div>
+          <span class="font-label text-[9px] tracking-[0.24em] uppercase text-[#e9c176] block mb-3">
+            AGRI-ASSETS · 8 MIN READ
+          </span>
+          <h3 class="insight-title font-headline text-on-surface leading-snug"
+              style="font-size:1.3rem;font-weight:400;">
+            Regenerative Agriculture as a Financial Hedge
+          </h3>
+        </div>
+      </article>
+
+      <!-- Insight 3 -->
+      <article class="insight-article group cursor-pointer">
+        <div class="overflow-hidden rounded-sm mb-6" style="aspect-ratio:4/5;">
+          <img class="insight-img w-full h-full object-cover"
+               src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLYcs4VJsgXKMSUzRaFNbu8LBuq1my_yWck0VDYeoi89A_UBZl6REkPGzU4i6aCgTFYntCGwCKp5tAr5ZtGdXXMtdbdnukVlnYYpkxg83hwbm6iuzjaiTVL8uZmqZuK89EyJKff13_pgD5vwkrLX-sJS-Xf5m9bWZKDXw3tTpXIwwa57qtYggcM66h3qrtPqK9HhIAjRGdIOua16V59ks9YrYZ7Jd2kWwtjEQxLIiGNKBuij3M0U1KuJ1zmTmBZarXhXVcBJNWNLrE"
+               alt="Precious Metals"/>
+        </div>
+        <div>
+          <span class="font-label text-[9px] tracking-[0.24em] uppercase text-[#e9c176] block mb-3">
+            METALS · 6 MIN READ
+          </span>
+          <h3 class="insight-title font-headline text-on-surface leading-snug"
+              style="font-size:1.3rem;font-weight:400;">
+            Precious Metals in the Age of Digital Sovereignty
+          </h3>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════ -->
+<footer id="contact" class="ml-0 md:ml-[60px]"
+        style="background:#0b0b0c;border-top:1px solid rgba(255,255,255,0.045);">
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 px-8 md:px-20 xl:px-28 py-20 max-w-[1920px] mx-auto">
+
+    <!-- Brand -->
+    <div class="sm:col-span-2 md:col-span-1">
+      <div class="font-headline text-[#e9c176] text-base tracking-widest uppercase mb-5">Aurexon GmbH</div>
+      <p class="font-body text-xs text-on-surface-variant opacity-65 leading-loose max-w-[200px] mb-5">
+        A global leader in proprietary physical commodity trading and strategic intermediation.
+      </p>
+      <div class="flex gap-4">
+        <span class="material-symbols-outlined text-outline hover:text-[#e9c176] cursor-pointer transition-colors duration-300" style="font-size:1.1rem">public</span>
+        <span class="material-symbols-outlined text-outline hover:text-[#e9c176] cursor-pointer transition-colors duration-300" style="font-size:1.1rem">description</span>
+      </div>
+    </div>
+
+    <!-- Sectors -->
+    <div>
+      <h4 class="font-label text-[9px] tracking-[0.28em] uppercase text-[#e9c176] opacity-70 mb-6">Sectors</h4>
+      <ul class="flex flex-col gap-3.5">
+        <li><a href="#" class="font-body text-xs text-on-surface-variant hover:text-on-surface transition-colors duration-300">Energy Markets</a></li>
+        <li><a href="#" class="font-body text-xs text-on-surface-variant hover:text-on-surface transition-colors duration-300">Base &amp; Precious Metals</a></li>
+        <li><a href="#" class="font-body text-xs text-on-surface-variant hover:text-on-surface transition-colors duration-300">Agricultural Raw Materials</a></li>
+        <li><a href="#" class="font-body text-xs text-on-surface-variant hover:text-on-surface transition-colors duration-300">Supply Logistics</a></li>
+      </ul>
+    </div>
+
+    <!-- Resources -->
+    <div>
+      <h4 class="font-label text-[9px] tracking-[0.28em] uppercase text-[#e9c176] opacity-70 mb-6">Resources</h4>
+      <ul class="flex flex-col gap-3.5">
+        <li><a href="#" class="font-body text-xs text-on-surface-variant hover:text-on-surface transition-colors duration-300">Market Analysis</a></li>
+        <li><a href="#" class="font-body text-xs text-on-surface-variant hover:text-on-surface transition-colors duration-300">Compliance Registry</a></li>
+        <li><a href="#" class="font-body text-xs text-on-surface-variant hover:text-on-surface transition-colors duration-300">Investor Relations</a></li>
+        <li><a href="#" class="font-body text-xs text-on-surface-variant hover:text-on-surface transition-colors duration-300">Career Opportunities</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div>
+      <h4 class="font-label text-[9px] tracking-[0.28em] uppercase text-[#e9c176] opacity-70 mb-6">Contact</h4>
+      <p class="font-body text-xs text-on-surface-variant leading-loose mb-4">
+        Vienna Head Office<br/>
+        Schwarzbergplatz 4<br/>
+        1040 Vienna, Austria
+      </p>
+      <a href="mailto:office@aurexon.at"
+         class="font-label text-[10px] text-[#e9c176] hover:text-[#f0d080] transition-colors duration-300">
+        office@aurexon.at
+      </a>
+    </div>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="px-8 md:px-20 xl:px-28 py-6 flex flex-col md:flex-row justify-between items-center gap-4"
+       style="border-top:1px solid rgba(255,255,255,0.04);">
+    <p class="font-label text-[9px] tracking-wide text-outline opacity-50">
+      © 2024 Aurexon GmbH. All rights reserved. · Wien, Österreich
+    </p>
+    <div class="flex gap-7">
+      <a href="#" class="font-label text-[9px] tracking-[0.2em] uppercase text-outline opacity-50 hover:opacity-80 hover:text-on-surface transition-colors duration-300">Legal Notice</a>
+      <a href="#" class="font-label text-[9px] tracking-[0.2em] uppercase text-outline opacity-50 hover:opacity-80 hover:text-on-surface transition-colors duration-300">Privacy Policy</a>
+      <a href="#" class="font-label text-[9px] tracking-[0.2em] uppercase text-outline opacity-50 hover:opacity-80 hover:text-on-surface transition-colors duration-300">Compliance</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.4; }
+  }
+</style>
+</body>
+</html>

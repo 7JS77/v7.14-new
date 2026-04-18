@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>About | Aurexon GmbH</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Manrope:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "primary":                    "#e9c176",
+          "on-primary":                 "#412d00",
+          "primary-container":          "#c5a059",
+          "on-primary-container":       "#4e3700",
+          "secondary":                  "#e9c349",
+          "secondary-container":        "#af8d11",
+          "on-secondary":               "#3c2f00",
+          "tertiary":                   "#c8c6c5",
+          "on-tertiary":                "#313030",
+          "tertiary-container":         "#a7a5a5",
+          "error":                      "#ffb4ab",
+          "background":                 "#131313",
+          "on-background":              "#e5e2e1",
+          "surface":                    "#131313",
+          "on-surface":                 "#e5e2e1",
+          "surface-dim":                "#131313",
+          "surface-bright":             "#3a3939",
+          "surface-container-lowest":   "#0e0e0e",
+          "surface-container-low":      "#1c1b1b",
+          "surface-container":          "#201f1f",
+          "surface-container-high":     "#2a2a2a",
+          "surface-container-highest":  "#353534",
+          "surface-variant":            "#353534",
+          "outline":                    "#9a8f80",
+          "outline-variant":            "#4e4639",
+          "inverse-surface":            "#e5e2e1",
+          "inverse-on-surface":         "#313030",
+          "inverse-primary":            "#775a19",
+          "surface-tint":               "#e9c176",
+        },
+        borderRadius: {
+          DEFAULT: "0.125rem",
+          sm:      "0.125rem",
+          md:      "0.125rem",
+          lg:      "0.25rem",
+          xl:      "0.25rem",
+          full:    "0.5rem",
+        },
+        fontFamily: {
+          headline: ["Noto Serif", "Georgia", "serif"],
+          body:     ["Manrope", "system-ui", "sans-serif"],
+          label:    ["Space Grotesk", "monospace"],
+        },
+        boxShadow: {
+          "ambient":    "0 20px 40px rgba(0,0,0,0.4)",
+          "deep":       "0 32px 64px rgba(0,0,0,0.55)",
+          "card":       "0 8px 24px rgba(0,0,0,0.3)",
+          "gold-glow":  "0 0 40px rgba(233,193,118,0.08)",
+        },
+        transitionTimingFunction: {
+          "luxury": "cubic-bezier(0.16, 1, 0.3, 1)",
+        },
+      },
+    },
+  };
+</script>
+<style>
+  /* ── Base ─────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: #131313;
+    color: #e5e2e1;
+    font-family: 'Manrope', sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .font-headline { font-family: 'Noto Serif', Georgia, serif; }
+  .font-body     { font-family: 'Manrope', sans-serif; }
+  .font-label    { font-family: 'Space Grotesk', monospace; }
+
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    font-size: 1.25rem;
+    line-height: 1;
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  /* ── Gold gradient text ───────────────────────── */
+  .gold-gradient-text {
+    background: linear-gradient(135deg, #f0d080 0%, #e9c176 40%, #c5a059 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Ghost border (gradient) ─────────────────── */
+  .ghost-border-gold {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(#1c1b1b, #1c1b1b) padding-box,
+      linear-gradient(135deg, rgba(233,193,118,0.55) 0%, rgba(233,193,118,0.05) 60%, transparent 100%) border-box;
+  }
+
+  .ghost-border-card {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(#1a1c22, #1a1c22) padding-box,
+      linear-gradient(145deg, rgba(233,193,118,0.30) 0%, rgba(233,193,118,0.04) 50%, transparent 100%) border-box;
+  }
+
+  /* ── Elevated card (middle bento) ────────────── */
+  .bento-elevated {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(#1f1c15, #1a1810) padding-box,
+      linear-gradient(145deg, rgba(233,193,118,0.40) 0%, rgba(197,160,89,0.08) 70%, transparent 100%) border-box;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 60px rgba(233,193,118,0.04);
+  }
+
+  /* ── Parallax hero ───────────────────────────── */
+  .parallax-bg {
+    background-attachment: fixed;
+    background-position: center 30%;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  /* ── Gold CTA button ─────────────────────────── */
+  .btn-gold {
+    background: linear-gradient(135deg, #c5a059 0%, #e9c176 50%, #c8a050 100%);
+    color: #261900;
+    font-family: 'Space Grotesk', monospace;
+    font-weight: 700;
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: filter 0.4s cubic-bezier(0.16,1,0.3,1), transform 0.3s cubic-bezier(0.16,1,0.3,1);
+  }
+  .btn-gold::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .btn-gold:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .btn-gold:active { transform: translateY(0); }
+
+  /* ── Section divider (invisible, depth-based) ── */
+  .depth-divider {
+    background: linear-gradient(to bottom, #131313 0%, #0e0e0e 100%);
+  }
+
+  /* ── Watermark text ──────────────────────────── */
+  .watermark-text {
+    font-family: 'Noto Serif', serif;
+    font-size: clamp(80px, 20vw, 280px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: #ffffff;
+    opacity: 0.04;
+    user-select: none;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  /* ── Scroll reveal animation ─────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0;
+    animation: fadeUp 0.9s cubic-bezier(0.16,1,0.3,1) forwards;
+  }
+  .reveal-d1 { animation-delay: 0.08s; }
+  .reveal-d2 { animation-delay: 0.18s; }
+  .reveal-d3 { animation-delay: 0.28s; }
+  .reveal-d4 { animation-delay: 0.38s; }
+
+  /* ── Nav underline active ────────────────────── */
+  .nav-active {
+    color: #e9c176;
+    position: relative;
+  }
+  .nav-active::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0; right: 0;
+    height: 1px;
+    background: #e9c176;
+  }
+
+  /* ── Side icon strip ─────────────────────────── */
+  .side-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    color: #4e4639;
+    transition: color 0.3s cubic-bezier(0.16,1,0.3,1), background 0.3s;
+    cursor: pointer;
+    border-radius: 2px;
+    position: relative;
+  }
+  .side-icon:hover { color: #e9c176; background: rgba(233,193,118,0.06); }
+  .side-icon:hover .side-tooltip {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .side-tooltip {
+    position: absolute;
+    left: calc(100% + 12px);
+    top: 50%;
+    transform: translateY(-50%) translateX(-6px);
+    opacity: 0;
+    background: #353534;
+    color: #e5e2e1;
+    font-family: 'Space Grotesk', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    white-space: nowrap;
+    pointer-events: none;
+    transition: opacity 0.25s, transform 0.25s cubic-bezier(0.16,1,0.3,1);
+  }
+
+  /* ── Feature list item hover ─────────────────── */
+  .feature-item {
+    transition: background 0.35s cubic-bezier(0.16,1,0.3,1);
+  }
+  .feature-item:hover { background: #272b35 !important; }
+
+  /* ── Bento card hover ────────────────────────── */
+  .bento-card {
+    transition: background 0.4s cubic-bezier(0.16,1,0.3,1), transform 0.4s cubic-bezier(0.16,1,0.3,1);
+  }
+  .bento-card:hover { background: #303030 !important; transform: translateY(-2px); }
+
+  /* ── Custom scrollbar ─────────────────────────── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: #0e0e0e; }
+  ::-webkit-scrollbar-thumb { background: #353534; border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: #c5a059; }
+
+  /* ── Hero gradient overlays ──────────────────── */
+  .hero-overlay-bottom {
+    background: linear-gradient(to top,
+      #131313 0%,
+      rgba(19,19,19,0.75) 25%,
+      rgba(19,19,19,0.2) 55%,
+      transparent 100%
+    );
+  }
+  .hero-overlay-top {
+    background: linear-gradient(to bottom,
+      rgba(14,14,14,0.6) 0%,
+      rgba(19,19,19,0.15) 30%,
+      transparent 100%
+    );
+  }
+  .hero-overlay-sides {
+    background: radial-gradient(ellipse at center,
+      transparent 30%,
+      rgba(0,0,0,0.55) 100%
+    );
+  }
+
+  /* ── Philosophy section ──────────────────────── */
+  .philosophy-bg {
+    background: radial-gradient(ellipse at 50% 60%, #1a1610 0%, #0e0e0e 70%);
+  }
+
+  /* ── Bento grid ──────────────────────────────── */
+  @media (min-width: 768px) {
+    .bento-middle { transform: translateY(-48px); }
+  }
+
+  /* ── Thin gold rule ──────────────────────────── */
+  .gold-rule {
+    width: 48px;
+    height: 1px;
+    background: linear-gradient(to right, #e9c176, transparent);
+  }
+</style>
+</head>
+
+<body class="bg-background text-on-background selection:bg-primary/20">
+
+<!-- ═══════════════════════════════════════════════
+     TOP NAV
+═══════════════════════════════════════════════ -->
+<nav class="fixed top-0 w-full z-50 bg-[#131313]/72 backdrop-blur-xl"
+     style="box-shadow: 0 1px 0 rgba(255,255,255,0.05), 0 4px 32px rgba(0,0,0,0.5);">
+  <div class="flex justify-between items-center px-8 md:px-16 py-5 max-w-[1920px] mx-auto">
+    <!-- Brand -->
+    <a href="#" class="text-[#e9c176] font-headline text-lg tracking-[0.22em] uppercase no-underline">
+      Aurexon GmbH
+    </a>
+    <!-- Desktop links -->
+    <div class="hidden md:flex items-center gap-10">
+      <a href="index.html" class="text-tertiary hover:text-[#e9c176] transition-colors duration-300 font-body font-medium text-sm tracking-wide">Home</a>
+      <a href="#" class="text-tertiary hover:text-[#e9c176] transition-colors duration-300 font-body font-medium text-sm tracking-wide">Markets</a>
+      <a href="#" class="text-tertiary hover:text-[#e9c176] transition-colors duration-300 font-body font-medium text-sm tracking-wide">Commodities</a>
+      <a href="#" class="text-tertiary hover:text-[#e9c176] transition-colors duration-300 font-body font-medium text-sm tracking-wide">Insights</a>
+      <a href="#" class="nav-active font-body font-medium text-sm tracking-wide">About</a>
+    </div>
+    <!-- CTA -->
+    <div class="flex items-center gap-8">
+      <span class="hidden md:block text-tertiary font-label text-[10px] tracking-[0.18em] uppercase opacity-60">EN / DE</span>
+      <button class="btn-gold px-5 py-2.5 text-[10px]">
+        Intermediation Support
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════
+     SIDE ICON BAR
+═══════════════════════════════════════════════ -->
+<aside class="fixed left-0 top-0 h-screen w-[60px] hidden md:flex flex-col items-center justify-center gap-7 z-40"
+       style="background: linear-gradient(to right, #0b0b0b, #0e0e0e); border-right: 1px solid rgba(255,255,255,0.04);">
+  <div class="side-icon">
+    <span class="material-symbols-outlined" style="font-size:1.1rem">show_chart</span>
+    <span class="side-tooltip">GOLD TICKER</span>
+  </div>
+  <div class="side-icon">
+    <span class="material-symbols-outlined" style="font-size:1.1rem">trending_up</span>
+    <span class="side-tooltip">SILVER SPOT</span>
+  </div>
+  <div class="side-icon">
+    <span class="material-symbols-outlined" style="font-size:1.1rem">oil_barrel</span>
+    <span class="side-tooltip">OIL BRENT</span>
+  </div>
+  <div class="side-icon">
+    <span class="material-symbols-outlined" style="font-size:1.1rem">cyclone</span>
+    <span class="side-tooltip">NATURAL GAS</span>
+  </div>
+  <div class="side-icon">
+    <span class="material-symbols-outlined" style="font-size:1.1rem">precision_manufacturing</span>
+    <span class="side-tooltip">COPPER LME</span>
+  </div>
+  <!-- Vertical label -->
+  <div class="absolute bottom-8 flex items-center" style="writing-mode: vertical-rl; transform: rotate(180deg);">
+    <span class="font-label text-[8px] tracking-[0.3em] uppercase text-[#353534]">VIENNA · AT</span>
+  </div>
+</aside>
+
+<!-- ═══════════════════════════════════════════════
+     MAIN
+═══════════════════════════════════════════════ -->
+<main class="ml-0 md:ml-[60px]">
+
+  <!-- ─────────────────────────────────────────────
+       HERO SECTION
+  ───────────────────────────────────────────── -->
+  <section class="relative h-[780px] md:h-[860px] flex items-center justify-center overflow-hidden">
+
+    <!-- Background image -->
+    <div class="absolute inset-0 z-0">
+      <div class="w-full h-full parallax-bg"
+           style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAyF4IXiG2p40XHIi62PxtZdghs-y0__R1Lt-RxKRP8EI6wxmR01e6a22Q1dDRI2vBxOhvJWbsvq5cDUbwC4ZPZHZeXxSEUD3dZvxe6q4L-hJRXh-NQr9Y49NhZPZV2adZmRQ-sxJW55fPFMSsYLsME_DrD5S2Csom5AxdY-qYXwEf3oi62nE2mFiefZq5JnU68W4S4w4NIIdYdF621fYN37nGahgZJioAjN3SyIP__xto30umggjHZTyR_63zZOscv0pYF9J1D-FZd");'>
+      </div>
+    </div>
+
+    <!-- Layered overlays for depth -->
+    <div class="absolute inset-0 z-[1] hero-overlay-bottom"></div>
+    <div class="absolute inset-0 z-[2] hero-overlay-top"></div>
+    <div class="absolute inset-0 z-[3] hero-overlay-sides"></div>
+    <!-- Extra darkening veil -->
+    <div class="absolute inset-0 z-[4]" style="background:rgba(10,9,8,0.38);"></div>
+
+    <!-- Content -->
+    <div class="relative z-10 text-center px-6 max-w-4xl">
+      <!-- Eyebrow label -->
+      <div class="reveal reveal-d1 mb-8">
+        <span class="font-label text-[10px] tracking-[0.45em] uppercase text-[#e9c176]">Legacy of Trust</span>
+      </div>
+
+      <!-- Main heading -->
+      <h1 class="reveal reveal-d2 font-headline gold-gradient-text leading-tight mb-10"
+          style="font-size: clamp(2.6rem, 7vw, 5.8rem); font-weight: 400; letter-spacing: -0.01em;">
+        About Aurexon GmbH
+      </h1>
+
+      <!-- Gold divider -->
+      <div class="reveal reveal-d3 flex justify-center">
+        <div style="width: 64px; height: 1px; background: linear-gradient(to right, transparent, #e9c176, transparent);"></div>
+      </div>
+    </div>
+
+    <!-- Bottom fade to next section -->
+    <div class="absolute bottom-0 left-0 right-0 z-10 h-32"
+         style="background: linear-gradient(to bottom, transparent, #131313);"></div>
+  </section>
+
+  <!-- ─────────────────────────────────────────────
+       COMPANY IDENTITY SECTION
+  ───────────────────────────────────────────── -->
+  <section class="relative bg-[#131313] px-8 md:px-20 xl:px-32 py-28 md:py-36">
+
+    <!-- Subtle ambient light -->
+    <div class="absolute inset-0 pointer-events-none"
+         style="background: radial-gradient(ellipse 80% 60% at 10% 50%, rgba(233,193,118,0.025) 0%, transparent 70%);"></div>
+
+    <div class="max-w-[1360px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-14 xl:gap-20 items-start relative z-10">
+
+      <!-- LEFT column -->
+      <div class="lg:col-span-7 space-y-10">
+
+        <!-- Eyebrow + heading -->
+        <div>
+          <span class="font-label text-[9px] tracking-[0.35em] uppercase text-primary/60 mb-4 block">
+            COMPANY PROFILE
+          </span>
+          <h2 class="font-headline text-on-surface leading-tight"
+              style="font-size: clamp(2rem, 3.5vw, 2.75rem); font-weight: 400;">
+            Commodity Reselling &amp;<br/>Intermediation
+          </h2>
+        </div>
+
+        <!-- Ghost-border italic quote container -->
+        <div class="ghost-border-gold rounded-sm p-8 md:p-10"
+             style="background: linear-gradient(135deg, #1c1b1b 0%, #161514 100%);">
+          <div class="gold-rule mb-7"></div>
+          <p class="font-headline italic text-on-surface/85 leading-relaxed"
+             style="font-size: clamp(0.95rem, 1.6vw, 1.18rem); font-weight: 300; line-height: 1.85;">
+            Aurexon GmbH — a commodity reselling firm headquartered in Vienna with an
+            extensive international network of partner commodity traders, sellers, buyers,
+            and logistics specialists. We operate as a reseller and, depending on the
+            specific transaction structure, also serve as a dedicated intermediary partner.
+            Our commodity partners network ensures seamless execution across the entire
+            commodity value chain.
+          </p>
+          <div class="mt-6 flex items-center gap-3">
+            <div style="width: 24px; height: 1px; background: rgba(233,193,118,0.4);"></div>
+            <span class="font-label text-[9px] tracking-[0.28em] uppercase text-primary/50">
+              Vienna, Austria · Est. 2024
+            </span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT column — floating card -->
+      <div class="lg:col-span-5 flex justify-center lg:justify-end items-start pt-0 lg:pt-4">
+        <div class="w-full max-w-[380px] ghost-border-card rounded-sm p-7 md:p-8 relative"
+             style="background: linear-gradient(160deg, #1a1c22 0%, #14151b 100%);
+                    box-shadow: 0 24px 56px rgba(0,0,0,0.55), 0 0 80px rgba(233,193,118,0.03);">
+
+          <!-- Card header row -->
+          <div class="flex items-center gap-4 mb-6">
+            <div class="flex-shrink-0 w-9 h-9 flex items-center justify-center"
+                 style="border: 1px solid rgba(233,193,118,0.5);">
+              <span class="font-headline text-[#e9c176] text-sm font-semibold">A</span>
+            </div>
+            <h3 class="font-headline text-[#e9c176] text-xl font-normal tracking-wide">Aurexon GmbH</h3>
+          </div>
+
+          <!-- Sub-descriptor -->
+          <p class="font-label text-[9.5px] text-tertiary tracking-tight leading-relaxed opacity-70 mb-7"
+             style="border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 1.25rem;">
+            Proprietary trading in physical commodities · Supplementary<br/>
+            intermediation on request · Vienna, Austria.
+          </p>
+
+          <!-- Feature list -->
+          <div class="flex flex-col gap-2 mb-8">
+            <!-- Item 1 -->
+            <div class="feature-item flex items-center gap-3.5 px-4 py-3 rounded-sm"
+                 style="background: #21242c; border: 1px solid rgba(255,255,255,0.04);">
+              <span class="material-symbols-outlined text-[#e9c176] flex-shrink-0"
+                    style="font-size:1rem; font-variation-settings:'FILL' 0,'wght' 300;">warning</span>
+              <span class="font-body text-[11px] tracking-wide text-on-surface/90 leading-snug">
+                No financial services per BWG/WAG 2018
+              </span>
+            </div>
+            <!-- Item 2 -->
+            <div class="feature-item flex items-center gap-3.5 px-4 py-3 rounded-sm"
+                 style="background: #21242c; border: 1px solid rgba(255,255,255,0.04);">
+              <span class="material-symbols-outlined text-[#e9c176] flex-shrink-0"
+                    style="font-size:1rem; font-variation-settings:'FILL' 0,'wght' 300;">description</span>
+              <span class="font-body text-[11px] tracking-wide text-on-surface/90 leading-snug">
+                NDA &amp; NCNDA protection (Austrian law)
+              </span>
+            </div>
+            <!-- Item 3 -->
+            <div class="feature-item flex items-center gap-3.5 px-4 py-3 rounded-sm"
+                 style="background: #21242c; border: 1px solid rgba(255,255,255,0.04);">
+              <span class="material-symbols-outlined text-[#e9c176] flex-shrink-0"
+                    style="font-size:1rem; font-variation-settings:'FILL' 0,'wght' 300;">star</span>
+              <span class="font-body text-[11px] tracking-wide text-on-surface/90 leading-snug">
+                Vienna closing meeting arranged
+              </span>
+            </div>
+            <!-- Item 4 -->
+            <div class="feature-item flex items-center gap-3.5 px-4 py-3 rounded-sm"
+                 style="background: #21242c; border: 1px solid rgba(255,255,255,0.04);">
+              <span class="material-symbols-outlined text-[#e9c176] flex-shrink-0"
+                    style="font-size:1rem; font-variation-settings:'FILL' 0,'wght' 300;">schedule</span>
+              <span class="font-body text-[11px] tracking-wide text-on-surface/90 leading-snug">
+                24/7 Intermediation support
+              </span>
+            </div>
+          </div>
+
+          <!-- Gold gradient CTA -->
+          <button class="btn-gold w-full py-4 rounded-sm mb-4">
+            Request Intermediation Support
+          </button>
+
+          <!-- Micro disclaimer -->
+          <p class="text-center font-body text-[8.5px] text-tertiary opacity-35 tracking-wide">
+            Ancillary service · No regulated financial service
+          </p>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────────
+       THE AUREXON STANDARD — Asymmetric Bento
+  ───────────────────────────────────────────── -->
+  <section class="relative bg-surface-container-lowest px-8 md:px-20 xl:px-32 py-28 md:py-36 overflow-hidden">
+
+    <!-- Ambient glow background -->
+    <div class="absolute inset-0 pointer-events-none"
+         style="background: radial-gradient(ellipse 50% 70% at 50% 0%, rgba(233,193,118,0.018) 0%, transparent 65%);"></div>
+
+    <div class="max-w-[1360px] mx-auto relative z-10">
+
+      <!-- Section header row -->
+      <div class="flex flex-col md:flex-row md:justify-between md:items-end gap-6 mb-20 md:mb-24">
+        <!-- Left: Label + Heading -->
+        <div>
+          <span class="font-label text-primary text-[9px] tracking-[0.4em] uppercase block mb-4 opacity-80">
+            TRANSACTIONS STANDARDS
+          </span>
+          <h2 class="font-headline text-on-surface leading-tight"
+              style="font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 400;">
+            The Aurexon Standard
+          </h2>
+        </div>
+        <!-- Right: Location tag -->
+        <div class="md:text-right">
+          <p class="font-label text-tertiary text-[9px] tracking-[0.32em] uppercase leading-loose pl-5 md:pl-0 md:pr-0"
+             style="border-left: 1px solid rgba(233,193,118,0.2); padding-left: 1.2rem;">
+            Operating from Vienna
+          </p>
+        </div>
+      </div>
+
+      <!-- BENTO GRID -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6 items-start">
+
+        <!-- Card 1: Reselling -->
+        <div class="bento-card rounded-sm p-8 md:p-10"
+             style="background: #252525;">
+          <div class="w-9 h-9 flex items-center justify-center mb-8"
+               style="background: rgba(233,193,118,0.08); border: 1px solid rgba(233,193,118,0.18);">
+            <span class="material-symbols-outlined text-primary"
+                  style="font-size:1.1rem; font-variation-settings:'FILL' 0,'wght' 300;">verified_user</span>
+          </div>
+          <h3 class="font-headline text-on-surface mb-4" style="font-size: 1.35rem; font-weight: 400;">
+            Reselling
+          </h3>
+          <p class="font-body text-tertiary text-sm leading-relaxed" style="font-size: 0.82rem;">
+            Direct ownership of transaction flows ensures complete
+            oversight and a substantial mitigation of counterparty risk.
+          </p>
+        </div>
+
+        <!-- Card 2: Intermediation — ELEVATED (focal point) -->
+        <div class="bento-elevated bento-middle rounded-sm p-8 md:p-10"
+             style="background: linear-gradient(160deg, #1f1c15 0%, #1a1810 100%);">
+          <div class="w-9 h-9 flex items-center justify-center mb-8"
+               style="background: rgba(233,193,118,0.12); border: 1px solid rgba(233,193,118,0.35);">
+            <span class="material-symbols-outlined text-primary"
+                  style="font-size:1.1rem; font-variation-settings:'FILL' 0,'wght' 300;">handshake</span>
+          </div>
+          <h3 class="font-headline text-primary mb-4" style="font-size: 1.4rem; font-weight: 400;">
+            Intermediation
+          </h3>
+          <p class="font-body text-tertiary text-sm leading-relaxed" style="font-size: 0.82rem;">
+            We act as the architect of trade, bringing together reliable
+            sellers and buyers through a framework of mutual trust,
+            structured NDA protocols, and legal precision.
+          </p>
+          <!-- Gold accent line at bottom -->
+          <div class="mt-8 flex items-center gap-3">
+            <div style="width: 20px; height: 1px; background: rgba(233,193,118,0.5);"></div>
+            <span class="font-label text-[8px] tracking-[0.28em] uppercase text-primary/50">
+              PRINCIPAL SERVICE
+            </span>
+          </div>
+        </div>
+
+        <!-- Card 3: Network -->
+        <div class="bento-card rounded-sm p-8 md:p-10"
+             style="background: #252525;">
+          <div class="w-9 h-9 flex items-center justify-center mb-8"
+               style="background: rgba(233,193,118,0.08); border: 1px solid rgba(233,193,118,0.18);">
+            <span class="material-symbols-outlined text-primary"
+                  style="font-size:1.1rem; font-variation-settings:'FILL' 0,'wght' 300;">public</span>
+          </div>
+          <h3 class="font-headline text-on-surface mb-4" style="font-size: 1.35rem; font-weight: 400;">
+            Network of Commodity Partners
+          </h3>
+          <p class="font-body text-tertiary text-sm leading-relaxed" style="font-size: 0.82rem;">
+            Our commodity trade and logistics partners ensure that
+            delivery transactions are executed with precision, discretion,
+            and full compliance.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────────────────────
+       PHILOSOPHY / WATERMARK SECTION
+  ───────────────────────────────────────────── -->
+  <section class="relative py-40 md:py-52 overflow-hidden philosophy-bg">
+
+    <!-- Massive watermark text -->
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden">
+      <span class="watermark-text">AUREXON</span>
+    </div>
+
+    <!-- Gold vignette overlay -->
+    <div class="absolute inset-0 pointer-events-none"
+         style="background: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(233,193,118,0.022) 0%, transparent 70%);"></div>
+
+    <!-- Content -->
+    <div class="relative z-10 max-w-3xl mx-auto px-8 text-center">
+
+      <!-- Eyebrow -->
+      <div class="flex items-center justify-center gap-3 mb-10">
+        <div style="width: 28px; height: 1px; background: rgba(233,193,118,0.35);"></div>
+        <span class="font-label text-[9px] tracking-[0.38em] uppercase text-primary/60">
+          AUREXON PHILOSOPHY
+        </span>
+        <div style="width: 28px; height: 1px; background: rgba(233,193,118,0.35);"></div>
+      </div>
+
+      <!-- Quote -->
+      <blockquote class="font-headline italic text-on-surface/80 leading-loose mb-10"
+                  style="font-size: clamp(1.2rem, 2.2vw, 1.65rem); font-weight: 300; line-height: 1.9;">
+        "We exist to make complex commodity transactions simpler,
+        more secure, and transparently structured — from the first
+        introduction to the final Vienna closing."
+      </blockquote>
+
+      <!-- Attribution -->
+      <div class="flex items-center justify-center gap-3">
+        <div style="width: 20px; height: 1px; background: rgba(233,193,118,0.35);"></div>
+        <span class="font-label text-[9px] tracking-[0.28em] uppercase text-primary/55">
+          Aurexon GmbH · Wien, Österreich
+        </span>
+        <div style="width: 20px; height: 1px; background: rgba(233,193,118,0.35);"></div>
+      </div>
+    </div>
+  </section>
+
+</main><!-- /main -->
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════ -->
+<footer class="ml-0 md:ml-[60px]"
+        style="background: #0b0b0b; border-top: 1px solid rgba(255,255,255,0.045);">
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 px-8 md:px-20 xl:px-32 py-20 max-w-[1920px] mx-auto">
+
+    <!-- Brand col -->
+    <div class="sm:col-span-2 md:col-span-1 flex flex-col gap-5">
+      <div class="font-headline text-[#e9c176] text-base tracking-widest uppercase">
+        Aurexon GmbH
+      </div>
+      <p class="font-body text-tertiary text-xs leading-loose opacity-75 max-w-[220px]">
+        Sovereign Wealth Intermediation. Reselling strategic commodities
+        across global markets with precision and integrity.
+      </p>
+      <!-- Tiny legal note -->
+      <p class="font-label text-[8.5px] tracking-[0.15em] uppercase text-tertiary/40 leading-relaxed">
+        FN · UID ATU · Wien · EU
+      </p>
+    </div>
+
+    <!-- Services -->
+    <div>
+      <h4 class="font-label text-[9px] tracking-[0.28em] uppercase text-primary/70 mb-6">Services</h4>
+      <ul class="flex flex-col gap-3.5">
+        <li><a href="#" class="font-body text-tertiary text-xs hover:text-on-surface transition-colors duration-300">Reselling Structures</a></li>
+        <li><a href="#" class="font-body text-tertiary text-xs hover:text-on-surface transition-colors duration-300">Intermediation Support</a></li>
+        <li><a href="#" class="font-body text-tertiary text-xs hover:text-on-surface transition-colors duration-300">Market Analysis</a></li>
+        <li><a href="#" class="font-body text-tertiary text-xs hover:text-on-surface transition-colors duration-300">Logistics Integration</a></li>
+      </ul>
+    </div>
+
+    <!-- Legal -->
+    <div>
+      <h4 class="font-label text-[9px] tracking-[0.28em] uppercase text-primary/70 mb-6">Legal &amp; Compliance</h4>
+      <ul class="flex flex-col gap-3.5">
+        <li><a href="#" class="font-body text-tertiary text-xs hover:text-on-surface transition-colors duration-300">Imprint</a></li>
+        <li><a href="#" class="font-body text-tertiary text-xs hover:text-on-surface transition-colors duration-300">Privacy Policy</a></li>
+        <li><a href="#" class="font-body text-tertiary text-xs hover:text-on-surface transition-colors duration-300">Compliance</a></li>
+        <li><a href="#" class="font-body text-tertiary text-xs hover:text-on-surface transition-colors duration-300">ESG Framework</a></li>
+      </ul>
+    </div>
+
+    <!-- Connect -->
+    <div>
+      <h4 class="font-label text-[9px] tracking-[0.28em] uppercase text-primary/70 mb-6">Connect</h4>
+      <div class="flex gap-5 text-tertiary mb-6">
+        <span class="material-symbols-outlined hover:text-[#e9c176] cursor-pointer transition-colors duration-300"
+              style="font-size:1.1rem">mail</span>
+        <span class="material-symbols-outlined hover:text-[#e9c176] cursor-pointer transition-colors duration-300"
+              style="font-size:1.1rem">location_on</span>
+        <span class="material-symbols-outlined hover:text-[#e9c176] cursor-pointer transition-colors duration-300"
+              style="font-size:1.1rem">call</span>
+      </div>
+      <p class="font-label text-[8.5px] tracking-[0.22em] uppercase text-tertiary/50 leading-loose">
+        Vienna, Austria<br/>International Hub
+      </p>
+    </div>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="px-8 md:px-20 xl:px-32 py-6"
+       style="border-top: 1px solid rgba(255,255,255,0.04);">
+    <p class="font-body text-[10px] text-center text-tertiary opacity-40 tracking-wide">
+      © 2024 Aurexon GmbH. All Rights Reserved. · Sovereign Wealth Intermediation · Wien, Österreich
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
